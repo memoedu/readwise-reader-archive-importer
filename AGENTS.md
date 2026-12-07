@@ -9,3 +9,7 @@
 - Source URL deduplication and local edit protection are mandatory. Existing Markdown/reading state stays intact during annotation merges. Hold a whole document when any Reader highlight cannot be located. Accepted EPUB metadata/link warnings never permit missing chapters or images.
 - Check: `node convert.test.mjs`; `node verify.mjs` verifies this run, `node verify.mjs --all` independently verifies the imported registry. Source snapshots must finish pagination before replacing the previous snapshot.
 - The private repository is the only maintained implementation. The workflow's QuickAdd script is a small installed adapter. Keep the user's unrelated workflow edits.
+
+## 合并前验证
+
+向 `main` 的改动通过 PR 提交。运行 `node convert.test.mjs` 检查正文和高亮定位。按 `.github/workflows/pr-gate.yml` 安装测试依赖并运行合成 PDF/EPUB 样本，核对缺文字页回退和章节高亮。 仅在当前候选提交的 GitHub Actions 检查 `pr-gate` 成功、没有冲突或有效的变更请求时合并。更新候选提交后重新验证。
