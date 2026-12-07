@@ -32,3 +32,4 @@ const title = convertHtml({ id: 'title', title: 'API original title', html_conte
 assert.equal(title.issues.length,0); assert.match(title.body,/^# API original title/);
 assert.equal(convertHtml({ id:'absent',title:'Other title',html_content:'<p>Body</p>' },[{id:'absent-h',content:'Missing quote'}],[],deps).issues.length,1);
 console.log('PASS: deterministic conversion, native quote ranges, note deduplication, musing, table/code, contextual anchors, fail-closed ambiguity');
+throw new Error("Intentional branch-rule validation failure");
