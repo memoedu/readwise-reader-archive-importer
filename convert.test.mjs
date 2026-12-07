@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { convertHtml, loadDependencies, locateQuoteWithContext, projection } from './convert.mjs';
 import { rebase } from './import.mjs';
-const deps = loadDependencies('D:/Projects/渐进阅读工作流');
+const deps = loadDependencies(process.env.READER_TEST_DEPS || 'D:/Projects/渐进阅读工作流');
 const doc = { id: 'fixture', html_content: '<h1>Independent fixture</h1><p>A <strong>bold</strong> claim.</p><ul><li>first</li><li>second</li></ul><table><tr><th>Item</th><th>Value</th></tr><tr><td>x</td><td>10</td></tr></table><pre><code>const x = 1;</code></pre>', notes: 'full musing' };
 const highlight = { id: 'highlight', parent_id: 'fixture', content: 'A bold claim.', notes: 'attached comment' };
 const result = convertHtml(doc, [highlight], [{ id: 'note', parent_id: 'highlight', content: 'attached comment' }], deps);
